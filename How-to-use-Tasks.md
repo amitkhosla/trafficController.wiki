@@ -13,5 +13,7 @@ To use task controller framework, we first need to make our-self comfortable tre
 Entry point to start using is [Task Executor](https://github.com/amitkhosla/trafficController/blob/master/traffic-controller-core/src/main/java/org/ak/trafficController/TaskExecutor.java)
 > `TaskExecutor.getInstance().of(()->System.out.println("MyFirstTask executed")).start();`
 In above example, we took default instance of task executor and using it we created an executable task. Let us try to print one more thing to understand how to add a task. <br>
-> `TaskExecutor.getInstance().of(()->System.out.println("MyFirstTask executed")).then(()->Systm.out.println("It completed successfully")).start();`
+> `TaskExecutor.getInstance().of(()->System.out.println("MyFirstTask executed"))
+                             .then(()->Systm.out.println("It completed successfully"))
+                             .start();`
 
