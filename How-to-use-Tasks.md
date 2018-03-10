@@ -28,3 +28,14 @@ TaskExecutor
      .thenConsume(t->System.out.println("It completed successfully and returned" + t))
      .start();
 </b></pre>
+<br>
+Instead of using consumer, a function can also be applied like this :
+<pre> <b> 
+TaskExecutor
+   .getInstance()
+     .of(()->data) //supplier of data
+     .then(t->t*2) //multiply with 2
+     .thenConsume(t->System.out.println("It completed successfully and returned" + t))
+     .start();
+</b></pre>
+<br>
