@@ -45,4 +45,14 @@ TaskExecutor
      .thenConsume(t->System.out.println("It completed successfully and returned" + t))
      .start();
 </b></pre>
-<br>
+### Slow tasks processing
+Instead of using normal methods, a slow method can also be applied like this :
+<pre> <b> 
+TaskExecutor
+   .getTaskExecutorWithDefinedNumberOfConsumers(2,4)
+     .of(()->data) //supplier of data
+     .then(t->t*2) //multiply with 2
+     .thenConsumeSlow(t->System.out.println("It completed successfully and returned" + t))
+      //above will be processed in slow pool or IO pool
+     .start();
+</b></pre>
