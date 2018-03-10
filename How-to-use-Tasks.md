@@ -67,3 +67,14 @@ TaskExecutor
       d->daoService3.consume(d.getOtherVal2())
     ).start();
 </b></pre>
+### Parallel processing Fork and join kind (map reduce)
+<pre> <b> 
+TaskExecutor
+ .getInstance()
+   .of(()-> daoService1.getDataSome())
+   .thenParallel(()->Data1, ()->Data2..) 
+    //all suppliers will be run in parallel (depending upon number of threads available
+   .join(list->getDataFromList(list))
+   //On running, a list of data is ready to be consumed.
+   .start();
+</b></pre>
