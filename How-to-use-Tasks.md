@@ -50,9 +50,20 @@ Instead of using normal methods, a slow method can also be applied like this :
 <pre> <b> 
 TaskExecutor
    .getTaskExecutorWithDefinedNumberOfConsumers(2,4)
+   //get a new taskexecutor having computational pool of 2 size and 4 for io
      .of(()->data) //supplier of data
      .then(t->t*2) //multiply with 2
      .thenConsumeSlow(t->System.out.println("It completed successfully and returned" + t))
       //above will be processed in slow pool or IO pool
      .start();
+</b></pre>
+### Parallel processing
+<pre> <b> 
+TaskExecutor
+ .getInstance()
+   .of(()-> daoService1.getDataTypeService(id))
+   .thenConsumeMultiple(
+      d->daoService2.consume(d.getStringVal1()),
+      d->daoService3.consume(d.getOtherVal2())
+    ).start();
 </b></pre>
