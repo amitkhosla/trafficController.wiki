@@ -3,12 +3,12 @@ To use task controller framework, we first need to make our-self comfortable tre
 
 ## Using via java APIs
 ### Dependencies
-<pre>
+<pre><code>
  <dependency>
    <groupId>com.github.amitkhosla</groupId>
    <artifactId>traffic-controller-core</artifactId>
    <version>1.0.0</version>
- </dependency>
+ </dependency></code>
 </pre>
 [traffic controller core](https://search.maven.org/remotecontent?filepath=com/github/amitkhosla/traffic-controller-core/1.0.0/traffic-controller-core-1.0.0.jar)
 ### Starting point
