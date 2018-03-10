@@ -22,8 +22,9 @@ TaskExecutor.getInstance()
 <br><br>
 Now lets take an example, we have some data and we want to start processing with it.
 <pre> <b> 
-TaskExecutor.getInstance()
-              .of(()->data) //supplier of data
-              .thenConsume(t->System.out.println("It completed successfully and returned" + t))
-              .start();
+TaskExecutor
+   .getInstance()
+     .of(()->data) //supplier of data
+     .thenConsume(t->System.out.println("It completed successfully and returned" + t))
+     .start();
 </b></pre>
