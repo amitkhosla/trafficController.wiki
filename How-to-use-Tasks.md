@@ -18,6 +18,7 @@ Any task chain will be be submitted to executor via either of start or submit me
 <br>
 <pre><b>TaskExecutor.getInstance().of(()->System.out.println("MyFirstTask executed")).start();</b></pre> <br><br>
 In above example, we took default instance of task executor and using it we created an executable task. Let us try to print one more thing to understand how to add a task. <br>
+## Examples
 <pre> <b> 
 TaskExecutor.getInstance()
               .of(()->System.out.println("MyFirstTask executed"))
