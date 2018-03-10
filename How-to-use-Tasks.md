@@ -16,15 +16,17 @@ Any task chain will be be submitted to executor via either of start or submit me
 1. Start Method makes calling thread wait for specified time while submitting the task chain (i.e., first thread) to executor.
 2. Submit method is used to run things in background and we do not want caller thread to wait.
 # Examples
+### My first task
 <pre><b>TaskExecutor.getInstance().of(()->System.out.println("MyFirstTask executed")).start();</b></pre> <br><br>
-In above example, we took default instance of task executor and using it we created an executable task. Let us try to print one more thing to understand how to add a task. <br>
+In above example, we took default instance of task executor and using it we created an executable task. Let us try to print one more thing to understand how to add a task. 
+### Making task chain
 <pre> <b> 
 TaskExecutor.getInstance()
               .of(()->System.out.println("MyFirstTask executed"))
               .then(()->System.out.println("It completed successfully"))
               .start();
 </b></pre>
-<br><br>
+### Tasks handling to process data
 Now lets take an example, we have some data and we want to start processing with it.
 <pre> <b> 
 TaskExecutor
@@ -33,7 +35,7 @@ TaskExecutor
      .thenConsume(t->System.out.println("It completed successfully and returned" + t))
      .start();
 </b></pre>
-<br>
+### Consuming data produced by another task post transforming in another task
 Instead of using consumer, a function can also be applied like this :
 <pre> <b> 
 TaskExecutor
