@@ -1,7 +1,7 @@
 # How to use tasks controller framework
 To use task controller framework, we first need to make our-self comfortable treating bigger flow as set of tasks. <br>
 
-## Using via java APIs
+# Using via java APIs
 ### Dependencies
 <pre>
   group      : com.github.amitkhosla</groupId>
@@ -15,7 +15,7 @@ Entry point to start using is [Task Executor](https://github.com/amitkhosla/traf
 Any task chain will be be submitted to executor via either of start or submit methods. 
 1. Start Method makes calling thread wait for specified time while submitting the task chain (i.e., first thread) to executor.
 2. Submit method is used to run things in background and we do not want caller thread to wait.
-# Examples
+## Examples
 ### My first task
 <pre><b>TaskExecutor.getInstance().of(()->System.out.println("MyFirstTask executed")).start();</b></pre> <br><br>
 In above example, we took default instance of task executor and using it we created an executable task. Let us try to print one more thing to understand how to add a task. 
