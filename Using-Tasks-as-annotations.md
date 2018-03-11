@@ -44,3 +44,14 @@ This specifies the maximum number of consumers you would like to use for I/O tas
 </b>
 </pre>
 If not passed, it is treated as 0. (In case where you want to have only computational consumers for this setting).
+### taskType
+This parameter specifies if we want the task to be a computational task or a i/o (slow) task. By default value is Normal which means it is a computational task. <br>
+To set the calling method run as slow task, we need to configure as:
+<pre> <b>
+@controlled(taskType=TaskType.SLOW) // TaskType enum will be required to be imported
+</b></pre>
+### waitTimeInMilliSeconds
+This defines the time for which this task execution should be waited for before declaring it not working and throwing exception. 300,000 milliseconds (5 minutes) is default value. We do not want that we keep waiting our caller thread, if there is such requirement to wait for longer time you can increase this value or if you want you can put this value as very minimal. The execution still continues.
+<pre> <b>
+@controlled(waitTimeInMilliSeconds=100000) // TaskType enum will be required to be imported
+</b></pre>
