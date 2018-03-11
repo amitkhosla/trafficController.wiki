@@ -58,3 +58,35 @@ This defines the time for which this task execution should be waited for before 
 # [@Submit](https://github.com/amitkhosla/trafficController/blob/master/traffic-controller-annotations/src/main/java/org/ak/trafficController/annotations/api/Submit.java)
 Submit should be used where we want to process something in background. The method having annotation will return null as it will be put in tasks queue and will be picked in async.<br>
 The configuration is exactly same as discussed in [Controlled](https://github.com/amitkhosla/trafficController/wiki/Using-Tasks-as-annotations#controlled)
+# @Parallel
+At many times we have few tasks which can run in parallel and can be joined back by some joining method. This annotation will help in such cases where we will try to run the different methods in parallel.
+<pre><b>
+//Parallel annotated method
+@Parallel
+public void processOnObj(MyObject obj) {
+     service1.updateFewAttributes(obj);
+     service1.updateAnotherFewAttributes(obj);
+     service1.updateSomeOtherAttributes(obj);
+}
+
+//In Service1
+@Controlled
+public void updateFewAttributes(obj) {
+     // some processing logic
+}
+@Controlled (taskType=TaskType.slow, maxSlowConsumer="10")
+public void updateAnotherFewAttributes(obj) {
+     // some processing logic
+}
+@Controlled (executorName="2,5")
+public void updateSomeOtherAttributes(obj) {
+     // some processing logic
+}
+</b>
+</pre>
+In this example, the three tasks will run in parallel in their own respective pools as specified by their controlled settings. <br>
+We can also have a joiner which can join all the methods output, which will be discussed in next section (Joiner).
+<br> It has only one configuration available which is to set the time out of the parallel process. Please note the timeout setting in controlled is not used at time when they are running as part of parallel chain. Default value is 1800000 which means 30 seconds.<br>
+<b><u>Working</u></b>: A task chain is created. To create task chain, the method is executed. All the controlled and submit annotated methods are added in chain as a parallel task. If any method inside the @Parallel annotated is also an parallel annotated then sub chaining is also done. 
+<br>Once the task chain is ready, it is submitted like is done with single task in case of @Controlled annotated.
+<br>You can also use @Submit which will be executed as part of the chain.
