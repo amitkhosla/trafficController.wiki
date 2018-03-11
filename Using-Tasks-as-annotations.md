@@ -22,6 +22,25 @@ This denotes the name of executor you want to set. All unique names are used to 
 <pre><b>
 @Controlled(executorName="50%,200%")
 </b></pre> will create an executor for a 4 core machine with computational consumers as 2 and 8 as i/o consumers. For 8 core machine it will create 4 consumers as computational and 16 as slow (i/o). <br>
-Please note The executor name will super seed any setting done in consumers, if the name itself suggesting then other consumers attributes will not be looked at.
-
-
+Please note The executor name will super seed any setting done in consumers, if the name itself suggesting then other consumers attributes will not be looked at. <br>
+If two methods having Controlled annotation is having same name then same task executor will be used. The names should be exactly same to have them use same settings. Nothing else is tried if for any name a task executor is already used, same will be used for this method.
+### maxConsumer
+This specifies the maximum number of consumers you would like to use for computational tasks. Behind the scene, there will be exactly same number of consumers will be waiting for tasks. This value is also optional. This is string value and you can pass either a number or percentage or even some method name in same class returning this value.
+<pre>
+<b>
+@Controlled(maxConsumer="5")      // 5 consumers are created
+@Controlled(maxConsumer="50%")    // On 4 core machine it will return 2 and for 8 core it will return 4.
+@Controlled(maxConsumer="getMaxConsumer" //output of this method when run with calling method will be set.
+</b>
+</pre>
+If not passed, it is treated as 0. (In case where you want to have only slow consumers for this setting).
+### maxSlowConsumer
+This specifies the maximum number of consumers you would like to use for I/O tasks. Behind the scene, there will be exactly same number of consumers will be waiting for tasks. This value is also optional. This is string value and you can pass either a number or percentage or even some method name in same class returning this value.
+<pre>
+<b>
+@Controlled(maxSlowConsumer="5")      // 5 consumers are created
+@Controlled(maxSlowConsumer="50%")    // On 4 core machine it will return 2 and for 8 core it will return 4.
+@Controlled(maxSlowConsumer="getMaxConsumer" //output of this method when run with calling method will be set.
+</b>
+</pre>
+If not passed, it is treated as 0. (In case where you want to have only computational consumers for this setting).
