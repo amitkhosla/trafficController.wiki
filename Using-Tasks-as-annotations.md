@@ -14,6 +14,14 @@ Controlled annotation can be used on any method. The annotation will throttle us
 ### executorName
 This denotes the name of executor you want to set. All unique names are used to create new executors.
 <br>This is an OPTIONAL attribute. If name is not specified, and also no values specified to consumers, then default Executor is used.
-<br>Executor name can contain info about how many consumers are required for each type like name can be **5,10** which means that the executor is needed with 5 normal computational tasks consumers and 10 as slow tasks consumers count.
+<br>Executor name can contain info about how many consumers are required for each type like name can be <br>
+<pre><b>
+@Controlled(executorName="5,10")
+</b></pre> which means that the executor is needed with 5 normal computational tasks consumers and 10 as slow tasks consumers count. 
+<br>The executor name can also contain percentage of current cores count. For example 
+<pre><b>
+@Controlled(executorName="50%,200%")
+</b></pre> will create an executor for a 4 core machine with computational consumers as 2 and 8 as i/o consumers. For 8 core machine it will create 4 consumers as computational and 16 as slow (i/o). <br>
+Please note The executor name will super seed any setting done in consumers, if the name itself suggesting then other consumers attributes will not be looked at.
 
 
