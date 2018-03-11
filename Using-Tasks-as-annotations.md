@@ -53,5 +53,5 @@ To set the calling method run as slow task, we need to configure as:
 ### waitTimeInMilliSeconds
 This defines the time for which this task execution should be waited for before declaring it not working and throwing exception. 300,000 milliseconds (5 minutes) is default value. We do not want that we keep waiting our caller thread, if there is such requirement to wait for longer time you can increase this value or if you want you can put this value as very minimal. The execution still continues.
 <pre> <b>
-@controlled(waitTimeInMilliSeconds=100000) // TaskType enum will be required to be imported
+@controlled(waitTimeInMilliSeconds=100000) 
 </b></pre>
