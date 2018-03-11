@@ -57,4 +57,4 @@ This defines the time for which this task execution should be waited for before 
 </b></pre>
 # [@Submit](https://github.com/amitkhosla/trafficController/blob/master/traffic-controller-annotations/src/main/java/org/ak/trafficController/annotations/api/Submit.java)
 Submit should be used where we want to process something in background. The method having annotation will return null as it will be put in tasks queue and will be picked in async.<br>
-The configuration is exactly same as discussed in [Controlled](https://github.com/amitkhosla/trafficController/blob/master/traffic-controller-annotations/src/main/java/org/ak/trafficController/annotations/api/Controlled.java)
+The configuration is exactly same as discussed in [Controlled](https://github.com/amitkhosla/trafficController/wiki/Using-Tasks-as-annotations#controlled)
