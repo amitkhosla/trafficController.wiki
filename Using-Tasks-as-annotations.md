@@ -90,3 +90,4 @@ We can also have a joiner which can join all the methods output, which will be d
 <b><u>Working</u></b>: A task chain is created. To create task chain, the method is executed. All the controlled and submit annotated methods are added in chain as a parallel task. If any method inside the @Parallel annotated is also an parallel annotated then sub chaining is also done. 
 <br>Once the task chain is ready, it is submitted like is done with single task in case of @Controlled annotated.
 <br>You can also use @Submit which will be executed as part of the chain.
+# [@Join](https://github.com/amitkhosla/trafficController/blob/master/traffic-controller-annotations/src/main/java/org/ak/trafficController/annotations/api/Join.java)
