@@ -11,4 +11,9 @@ While processing, an item from queue is popped out and is processed. This repeat
 # Different classes to use In memory queues.
 As per the need one can use any type of in memory queue.
 ## [GenericInMemoryQueue](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/GenericInMemoryQueue.java)
-This is generic type of queue. We can attach different consumers to it. It accepts 
+This is generic type of queue. We can attach different consumers to it. All consumers will try to process on the data in queue. So, using this queue different consumers can process differently.
+## [InMemoryQueue](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/InMemoryQueue.java)
+This is enhanced version of GenericInMemoryQueue, or we can say it is wrapper around GenericInMemoryQueue. We can add a direct consumer and a batch consumer and we can specify how many instances of consumers (either type) is needed. <br>
+Any updating in consumer logic will clean all earlier same type consumers and will create new consumers with new logic.
+## [DynamicSettings](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/DynamicSettings.java)
+This is designed to be used with some InMemoryQueueManager and Some tuner which can add dynamic nature to this. This nature queue's consumer count will increase or decrease as per number of messages in the queue. The tuner keeps a watch after every few seconds and increase or decrease the number of consumers.
