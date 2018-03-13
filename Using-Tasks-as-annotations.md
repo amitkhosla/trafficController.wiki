@@ -115,3 +115,4 @@ Integer addMarks(Integer mathMarks, Integer languageMarks, Integer gkMarks) { //
 return mathsMarks+languageMarks+gkMarks;
 }
 </b></pre>
+In above example, calculate methods will run in parallel and join will act as reduce of map reduce.
