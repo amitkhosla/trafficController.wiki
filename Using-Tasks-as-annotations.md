@@ -58,7 +58,7 @@ This defines the time for which this task execution should be waited for before 
 # [@Submit](https://github.com/amitkhosla/trafficController/blob/master/traffic-controller-annotations/src/main/java/org/ak/trafficController/annotations/api/Submit.java)
 Submit should be used where we want to process something in background. The method having annotation will return null as it will be put in tasks queue and will be picked in async.<br>
 The configuration is exactly same as discussed in [Controlled](https://github.com/amitkhosla/trafficController/wiki/Using-Tasks-as-annotations#controlled)
-# @Parallel
+# [@Parallel](https://github.com/amitkhosla/trafficController/blob/master/traffic-controller-annotations/src/main/java/org/ak/trafficController/annotations/api/Parallel.java)
 At many times we have few tasks which can run in parallel and can be joined back by some joining method. This annotation will help in such cases where we will try to run the different methods in parallel.
 <pre><b>
 //Parallel annotated method
@@ -91,3 +91,27 @@ We can also have a joiner which can join all the methods output, which will be d
 <br>Once the task chain is ready, it is submitted like is done with single task in case of @Controlled annotated.
 <br>You can also use @Submit which will be executed as part of the chain.
 # [@Join](https://github.com/amitkhosla/trafficController/blob/master/traffic-controller-annotations/src/main/java/org/ak/trafficController/annotations/api/Join.java)
+Join task joins the different outputs generated. This method is called with all non null objects values. It may fail if some of your use case return null.
+<pre><b>
+@Parallel
+Integer doCalculateMarksOfStudent(Integer studentId) {
+    Integer mathsMarks = service.calculateMathMarks(studentId);
+    Integer languageMarks = service.calculateLanguageMarks(studentId);
+    Integer gkMarks = service.calculateGKMarks(studentId);
+    return service.addMarks(mathsMarks,languageMarks, gkMarks); // the order of the parameters should be exactly same as defined in calling respective methods
+}
+//Service class
+@Controlled
+Integer calcualteMathMarks(studentId) {...}
+
+@Controlled
+Integer calcualteLanguageMarks(studentId) {...}
+
+@Controlled
+Integer calcualteGKMarks(studentId) {...}
+
+@Join
+Integer addMarks(Integer mathMarks, Integer languageMarks, Integer gkMarks) { //order should be exactly same as they were called
+return mathsMarks+languageMarks+gkMarks;
+}
+</b></pre>
