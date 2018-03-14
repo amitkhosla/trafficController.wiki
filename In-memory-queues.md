@@ -39,6 +39,7 @@ In parallel, where we keep trying increasing consumers while load is high, if th
 There may be a requirement that we want to use single queue for multiple reasons. Multiple producers of different type and consumers of different type can be attached to single queue.<br>
 This class has a little different way to add messaging and consumers to handle above scenario. All the logical queues are handled via a key. Key will define which consumer will be picking the data.
 <br> To register or to add any item we need to pass this unique key. Data added for given key will be processed by the consumer attached for same key.<br>
+## In memory queue Manager
 ## [InMemoryQueueManager](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/InMemoryQueueManager.java)
 As name suggests, this class helps in managing different queues. To register any queue we need to define the queue by giving a unique name and (data to be added or consumer to listen this queue).
 <br> This class has various methods that take queue name and based on that you can control properties of queue or add dynamic nature.
