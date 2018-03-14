@@ -56,4 +56,4 @@ As the number of consumers reduces, and we reach to a limit <i>lowLimitWhenToDec
 <u><b>Clear flow</b></u>
 In parallel, where we keep trying increasing consumers while load is high, if threshold(<b><i>thresholdWhenNoMoreItemsShouldBeHandled</i></b>) is reached and <b><i>shouldClearQueueAtThreshold</i></b> is set, all cleaners (if any) registered will be given all the data present in queue. The concurrent linked queue itself is passed to cleaners to retrieve the data. If there are more than one cleaners attached, consumer should iterate over the data and not remove which is advisable in single attached cleaner.<br>
 <br>
-For using annotations, please visit [here](https://github.com/amitkhosla/trafficController/wiki/Using-In-memory-queues-using-annotations)
+For using annotations, please visit <a href="https://github.com/amitkhosla/trafficController/wiki/Using-In-memory-queues-using-annotations">here</a>
