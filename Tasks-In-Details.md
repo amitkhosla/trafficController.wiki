@@ -9,6 +9,6 @@ If we talk about single threaded systems, there we have different tasks which on
 Single threaded works greatly as they do not have to manage threads. But drawback is we cannot have much computations done on them as any long running task will block way for all.<br>
 But in java, we have multi threading available. So if we keep pool for different tasks, like for slow tasks there is a different pool and for computational tasks we have different pool. All tasks share these 2 pools.<br>
 We will have an ecosystem where different requests will not be blocked due to single task but also there will be a throttling that at a time we will have only few things working as per the capacity of the system we are deploying our application to. <br>
-## With this idea in mind, this framework is designed. It tries to solve this problem.
-[how to use]
+### With this idea in mind, this framework is designed. It tries to solve this problem.
+Further, we can have a look at [how to use](https://github.com/amitkhosla/trafficController/wiki/How-to-use-Tasks)
 
