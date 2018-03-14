@@ -5,9 +5,10 @@ The annotations are handled via Spring AOP. So, we need to use @EnableAspectJAut
 <pre>
   group      : com.github.amitkhosla
   artifactId : traffic-controller-core
-  version    : 1.0.1
+  version    : 1.0.2
 </pre> <br>
-[traffic-controller-annotation.jar](https://search.maven.org/remotecontent?filepath=com/github/amitkhosla/traffic-controller-annotations/1.0.1/traffic-controller-annotations-1.0.1.jar) <br>
+[traffic-controller-annotation.jar](https://search.maven.org/remotecontent?filepath=com/github/amitkhosla/traffic-controller-annotations/1.0.2/traffic-controller-annotations-1.0.2.jar) <br>
+[Dependency to be used in different systems](https://search.maven.org/#artifactdetails|com.github.amitkhosla|traffic-controller-annotations|1.0.2|jar)
 # [@Controlled](https://github.com/amitkhosla/trafficController/blob/master/traffic-controller-annotations/src/main/java/org/ak/trafficController/annotations/api/Controlled.java)
 Controlled annotation can be used on any method. The annotation will throttle usage of the annotated method. this means that tasks are queued and executed by only configured number of consumers.
 ## Different attributes and how they change the way you use them
