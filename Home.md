@@ -16,13 +16,15 @@ If we see different eco systems for example any java script application or Node 
 Thus, if we have many small tasks and any I/O kind of tasks are considered slow and all computational tasks considered as normal tasks can help us build an eco system where we can utilize our CPU cycles. Where computational tasks getting more space, slow tasks are running in parallel to return output or submit some data to remote system.
 <br>This project will definitely help for such tasks. But for doing so, we need to be think more in terms of functional programming.
 This part is the most important use case to actually start this project. The others can help in many cases but this can help in a lot many cases.
-To use this, one can just add an Annotation on their current methods and we can switch to this. Though we can think of further improvement in case we directly call the framework.
+To use this, one can just add an Annotation on their current methods and we can switch to this. Though we can think of further improvement in case we directly call the framework. <br>
+For more details please visit [here](https://github.com/amitkhosla/trafficController/wiki/Tasks-In-Details)
 
 ## b.In Memory Queue
 There are many reasons where one components need to communicate to other component. At a particular time one might also think to work on some processing done on some objects in seperate thread without affecting current flow.
 <br>For example, I want to do some processing of auditing calculations post persistence of my object. For this, I do not really need to wait my actual thread, I will add this object to my in memory queue where consumer of it will make the necessary calculation.
 <br>Another example can be logging of messages. The messages logging can be added to queue whose consumer can write it on file as per the configured settings.
 Using in memory queues can be very useful to implement parallel processing. Many systems now a days work on parallel on event based model. Consider a system where a request lands which is queued in a queue and these request process certain types of processing say we have some component working on database and there is another component which is post performing operation on database sends it to some nosql database. Thus, we can have three queues where one's consumer is processing and sending result to next queue. (Obviously we are talking about async operations here and not sync operation.
+<br> For more details please visit [here](https://github.com/amitkhosla/trafficController/wiki/In-memory-queues)
  
 ## c. Object pool
 
