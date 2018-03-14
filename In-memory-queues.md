@@ -35,7 +35,7 @@ If even after increasing consumer the messages remain more than the <i>highLimit
 As the number of consumers reduces, and we reach to a limit <i>lowLimitWhenToDecreseConsumer</i>, the consumers are reduced till <i>minDirectConsumer</i> or <i>minBatchConsumer</i>.<br><br>
 <u><b>Clear flow</b></u>
 In parallel, where we keep trying increasing consumers while load is high, if threshold(<b><i>thresholdWhenNoMoreItemsShouldBeHandled</i></b>) is reached and <b><i>shouldClearQueueAtThreshold</i></b> is set, all cleaners (if any) registered will be given all the data present in queue. The concurrent linked queue itself is passed to cleaners to retrieve the data. If there are more than one cleaners attached, consumer should iterate over the data and not remove which is advisable in single attached cleaner.<br>
-## [MultiplexInMemoryQueueManager](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/MultiplexInMemoryQueueManager.java)
+# [MultiplexInMemoryQueueManager](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/MultiplexInMemoryQueueManager.java)
 There may be a requirement that we want to use single queue for multiple reasons. Multiple producers of different type and consumers of different type can be attached to single queue.<br>
 This class has a little different way to add messaging and consumers to handle above scenario. All the logical queues are handled via a key. Key will define which consumer will be picking the data.
 <br> To register or to add any item we need to pass this unique key. Data added for given key will be processed by the consumer attached for same key.<br>
