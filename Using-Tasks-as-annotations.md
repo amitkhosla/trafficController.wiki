@@ -4,7 +4,7 @@ The annotations are handled via Spring AOP. So, we need to use @EnableAspectJAut
 # Dependencies 
 <pre>
   group      : com.github.amitkhosla
-  artifactId : traffic-controller-core
+  artifactId : traffic-controller-annotations
   version    : 1.0.2
 </pre> <br>
 [traffic-controller-annotation.jar](https://search.maven.org/remotecontent?filepath=com/github/amitkhosla/traffic-controller-annotations/1.0.2/traffic-controller-annotations-1.0.2.jar) <br>
