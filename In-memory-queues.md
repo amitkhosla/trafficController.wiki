@@ -24,7 +24,6 @@ This is designed to be used with some InMemoryQueueManager and Some tuner which 
 There may be a requirement that we want to use single queue for multiple reasons. Multiple producers of different type and consumers of different type can be attached to single queue.<br>
 This class has a little different way to add messaging and consumers to handle above scenario. All the logical queues are handled via a key. Key will define which consumer will be picking the data.
 <br> To register or to add any item we need to pass this unique key. Data added for given key will be processed by the consumer attached for same key.<br>
-## In memory queue Manager
 ## [InMemoryQueueManager](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/InMemoryQueueManager.java)
 As name suggests, this class helps in managing different queues. To register any queue we need to define the queue by giving a unique name and (data to be added or consumer to listen this queue).
 <br> This class has various methods that take queue name and based on that you can control properties of queue or add dynamic nature.
@@ -40,8 +39,8 @@ This method initialize a queue if not already present and add all items in colle
 ### Other methods
 There are other methods like getters and setters of (direct/batch) consumer size, setting batch size, adding dynamic nature. Dynamic nature method returns object of dynamic nature which can be processed further.<br>
 ## [InMemoryQueueTuner](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/InMemoryQueueTuner.java)
-This class is responsible to perform the magic of adding dynamicity
-### Logic behind Dynamic settings
+This class is responsible to perform the magic of adding dynamic nature to a queue using dynamic setting. The class runs a thread which try to tune all attached managers and dynamic settings after every configured time.
+# Logic behind Dynamic settings
 For dynamic settings enabled queue which are getting monitored by some tuner, will keep having look at the message count. As soon as the message count is increased to value set in property <i>highLimitWhenToIncreaseConsumer</i>, it is tried to increase the number of consumer. As consumer increases the consumption rate increases thus the messages count reduces. Once it reduces to value set in property <i>lowLimitWhenToDecreseConsumer</i>, a consumer count will be tried to get reduced.<br>
 <u><b>Increase flow</b></u><br>
 If even after increasing consumer the messages remain more than the <i>highLimitWhenToIncreaseConsumer</i> mark, we keep on increasing consumer on every check, till it has reached maximum to <i>maxDirectConsumer</i> or <i>maxBatchConsumer</i>. If even after increasing consumers count to it maximum, the messages are increasing and reach to level <i>thresholdWhenNoMoreItemsShouldBeHandled</i>, it is considered that now it is highly unlikely to get back to normal shape, so based on configuration following happens.
