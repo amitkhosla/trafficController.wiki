@@ -17,6 +17,7 @@ This method is designed to clear all the messages in the queue and consumers can
 ## [InMemoryQueue](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/InMemoryQueue.java)
 This is enhanced version of GenericInMemoryQueue, or we can say it is wrapper around GenericInMemoryQueue. We can add a direct consumer and a batch consumer and we can specify how many instances of consumers (either type) is needed. <br>
 Any update in consumer logic will clean all earlier same type consumers and will create new consumers with new logic.
+
 ## [DynamicSettings](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/DynamicSettings.java)
 This is designed to be used with some InMemoryQueueManager and Some tuner which can add dynamic nature to this. This nature queue's consumer count will increase or decrease as per number of messages in the queue. The tuner keeps a watch after every few seconds and increase or decrease the number of consumers. This class also handles any threshold limit which will make queue consider that even we have so many consumers we are not able to process messages fast enough and soon there can be case of Out of memory. Thus, it will start behaving based on configuration, it can stop accepting messages or can start throwing messages or even can clear messages.
 ### Logic behind Dynamic settings
@@ -34,3 +35,23 @@ If even after increasing consumer the messages remain more than the <i>highLimit
 As the number of consumers reduces, and we reach to a limit <i>lowLimitWhenToDecreseConsumer</i>, the consumers are reduced till <i>minDirectConsumer</i> or <i>minBatchConsumer</i>.<br><br>
 <u><b>Clear flow</b></u>
 In parallel, where we keep trying increasing consumers while load is high, if threshold(<b><i>thresholdWhenNoMoreItemsShouldBeHandled</i></b>) is reached and <b><i>shouldClearQueueAtThreshold</i></b> is set, all cleaners (if any) registered will be given all the data present in queue. The concurrent linked queue itself is passed to cleaners to retrieve the data. If there are more than one cleaners attached, consumer should iterate over the data and not remove which is advisable in single attached cleaner.
+## [MultiplexInMemoryQueueManager](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/MultiplexInMemoryQueueManager.java)
+There may be a requirement that we want to use single queue for multiple reasons. Multiple producers of different type and consumers of different type can be attached to single queue.<br>
+This class has a little different way to add messaging and consumers to handle above scenario. All the logical queues are handled via a key. Key will define which consumer will be picking the data.
+<br> To register or to add any item we need to pass this unique key. Data added for given key will be processed by the consumer attached for same key.<br>
+## [InMemoryQueueManager](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/InMemoryQueueManager.java)
+As name suggests, this class helps in managing different queues. To register any queue we need to define the queue by giving a unique name and (data to be added or consumer to listen this queue).
+<br> This class has various methods that take queue name and based on that you can control properties of queue or add dynamic nature.
+<br>Some of the methods are as follow:
+### <T> void initialize(String queueName, Consumer<T> consumer, int numberOfConsumers)
+This method initialize a queue if not already present and attach consumer with the number of instance required.
+### <T> void initializeForBatch(String queueName, Consumer<List<T>> consumer, int numberOfConsumers)
+This method initialize a queue if not already present and attach batch consumer.
+### <T> boolean addAndRegisterIfRequired(String queueName, T item)
+This method initialize a queue if not already present and add the passed item to it.
+### <T> boolean addAndRegisterIfRequiredForCollection(String queueName, Collection<T> item)
+This method initialize a queue if not already present and add all items in collection to it.
+### Other methods
+There are other methods like getters and setters of (direct/batch) consumer size, setting batch size, adding dynamic nature. Dynamic nature method returns object of dynamic nature which can be processed further.
+## [InMemoryQueueTuner](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/InMemoryQueueTuner.java)
+This class is responsible to perform the magic of adding dynamicity
