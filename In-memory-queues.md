@@ -20,21 +20,6 @@ Any update in consumer logic will clean all earlier same type consumers and will
 
 ## [DynamicSettings](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/DynamicSettings.java)
 This is designed to be used with some InMemoryQueueManager and Some tuner which can add dynamic nature to this. This nature queue's consumer count will increase or decrease as per number of messages in the queue. The tuner keeps a watch after every few seconds and increase or decrease the number of consumers. This class also handles any threshold limit which will make queue consider that even we have so many consumers we are not able to process messages fast enough and soon there can be case of Out of memory. Thus, it will start behaving based on configuration, it can stop accepting messages or can start throwing messages or even can clear messages.
-### Logic behind Dynamic settings
-For dynamic settings enabled queue which are getting monitored by some tuner, will keep having look at the message count. As soon as the message count is increased to value set in property <i>highLimitWhenToIncreaseConsumer</i>, it is tried to increase the number of consumer. As consumer increases the consumption rate increases thus the messages count reduces. Once it reduces to value set in property <i>lowLimitWhenToDecreseConsumer</i>, a consumer count will be tried to get reduced.<br>
-<u><b>Increase flow</b></u><br>
-If even after increasing consumer the messages remain more than the <i>highLimitWhenToIncreaseConsumer</i> mark, we keep on increasing consumer on every check, till it has reached maximum to <i>maxDirectConsumer</i> or <i>maxBatchConsumer</i>. If even after increasing consumers count to it maximum, the messages are increasing and reach to level <i>thresholdWhenNoMoreItemsShouldBeHandled</i>, it is considered that now it is highly unlikely to get back to normal shape, so based on configuration following happens.
-1. While trying to add, if it is conifgured to <i>shouldThrowExceptionWhenThresholdAtAdd</i>, an exception is thrown.
-2. Else if <i>shouldStopAddingAtThreshold</i> is set, <i>shouldRetrySenderTillThresholdNotRecovered</i> is set to false i.e., retries not enabled, message is not added and returned as false.
-3. If <i>shouldRetrySenderTillThresholdNotRecovered</i> is set to true, for given <i>numberOfRetriesToWait</i>, it is retried after every <i>waitForRetryThresholdLimit</i> milliseconds.
-4. If post retries, the threshold limit is reduced, the data is added to queue.
-5. Else, if <i>shouldThrowExceptionPostRetry</i> is set, exception is raised.
-6. Otherwise, item is not added to queue and caller is returned false indicating that data was not added.
-<br>
-<u><b>Reduce flow</b></u><br>
-As the number of consumers reduces, and we reach to a limit <i>lowLimitWhenToDecreseConsumer</i>, the consumers are reduced till <i>minDirectConsumer</i> or <i>minBatchConsumer</i>.<br><br>
-<u><b>Clear flow</b></u>
-In parallel, where we keep trying increasing consumers while load is high, if threshold(<b><i>thresholdWhenNoMoreItemsShouldBeHandled</i></b>) is reached and <b><i>shouldClearQueueAtThreshold</i></b> is set, all cleaners (if any) registered will be given all the data present in queue. The concurrent linked queue itself is passed to cleaners to retrieve the data. If there are more than one cleaners attached, consumer should iterate over the data and not remove which is advisable in single attached cleaner.<br>
 # [MultiplexInMemoryQueueManager](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/MultiplexInMemoryQueueManager.java)
 There may be a requirement that we want to use single queue for multiple reasons. Multiple producers of different type and consumers of different type can be attached to single queue.<br>
 This class has a little different way to add messaging and consumers to handle above scenario. All the logical queues are handled via a key. Key will define which consumer will be picking the data.
@@ -56,3 +41,18 @@ This method initialize a queue if not already present and add all items in colle
 There are other methods like getters and setters of (direct/batch) consumer size, setting batch size, adding dynamic nature. Dynamic nature method returns object of dynamic nature which can be processed further.<br>
 ## [InMemoryQueueTuner](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/InMemoryQueueTuner.java)
 This class is responsible to perform the magic of adding dynamicity
+### Logic behind Dynamic settings
+For dynamic settings enabled queue which are getting monitored by some tuner, will keep having look at the message count. As soon as the message count is increased to value set in property <i>highLimitWhenToIncreaseConsumer</i>, it is tried to increase the number of consumer. As consumer increases the consumption rate increases thus the messages count reduces. Once it reduces to value set in property <i>lowLimitWhenToDecreseConsumer</i>, a consumer count will be tried to get reduced.<br>
+<u><b>Increase flow</b></u><br>
+If even after increasing consumer the messages remain more than the <i>highLimitWhenToIncreaseConsumer</i> mark, we keep on increasing consumer on every check, till it has reached maximum to <i>maxDirectConsumer</i> or <i>maxBatchConsumer</i>. If even after increasing consumers count to it maximum, the messages are increasing and reach to level <i>thresholdWhenNoMoreItemsShouldBeHandled</i>, it is considered that now it is highly unlikely to get back to normal shape, so based on configuration following happens.
+1. While trying to add, if it is conifgured to <i>shouldThrowExceptionWhenThresholdAtAdd</i>, an exception is thrown.
+2. Else if <i>shouldStopAddingAtThreshold</i> is set, <i>shouldRetrySenderTillThresholdNotRecovered</i> is set to false i.e., retries not enabled, message is not added and returned as false.
+3. If <i>shouldRetrySenderTillThresholdNotRecovered</i> is set to true, for given <i>numberOfRetriesToWait</i>, it is retried after every <i>waitForRetryThresholdLimit</i> milliseconds.
+4. If post retries, the threshold limit is reduced, the data is added to queue.
+5. Else, if <i>shouldThrowExceptionPostRetry</i> is set, exception is raised.
+6. Otherwise, item is not added to queue and caller is returned false indicating that data was not added.
+<br>
+<u><b>Reduce flow</b></u><br>
+As the number of consumers reduces, and we reach to a limit <i>lowLimitWhenToDecreseConsumer</i>, the consumers are reduced till <i>minDirectConsumer</i> or <i>minBatchConsumer</i>.<br><br>
+<u><b>Clear flow</b></u>
+In parallel, where we keep trying increasing consumers while load is high, if threshold(<b><i>thresholdWhenNoMoreItemsShouldBeHandled</i></b>) is reached and <b><i>shouldClearQueueAtThreshold</i></b> is set, all cleaners (if any) registered will be given all the data present in queue. The concurrent linked queue itself is passed to cleaners to retrieve the data. If there are more than one cleaners attached, consumer should iterate over the data and not remove which is advisable in single attached cleaner.<br>
