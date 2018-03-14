@@ -31,5 +31,13 @@ public Long processNumber(String number) {
 // consumer will be tried to register by finding spring bean for class "com.xyz.XYZ" and method "doSomething" will be considered as consumer
 public Long processNumber(String number) {
  ...
-}
+}</b></pre><br>
 # [@Consumer](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue-annotations/src/main/java/org/ak/trafficController/messaging/annotations/Consumer.java)
+Consumer annotated method act as consumer of a queue. If the method is called directly, it will register consumer. If while adding data to queue, i.e., while calling @Queued annotated method which is having consumer class and method pointing to consumer, settings will be taken form consumer.<br>
+Different settings given in the class are used to set dynamic settings or other settings like setting name etc. Few of them are covered here.
+## name
+If passed, consumer is linked to queue with name provided, else, the name is picked as class of parameter of this method.
+## numberOfConsumers
+Number of consumers having logic defined in annotated method, we want to create.
+## dynmicSettings
+If set as true, consumer can be configured with different attributes like <i>maxConsumers</i>, <i>minConsumers</i> etc. This can be mapped with [DynamicSettings](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/DynamicSettings.java).
