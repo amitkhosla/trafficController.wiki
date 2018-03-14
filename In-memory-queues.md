@@ -52,6 +52,6 @@ This method initialize a queue if not already present and add the passed item to
 ### <T> boolean addAndRegisterIfRequiredForCollection(String queueName, Collection<T> item)
 This method initialize a queue if not already present and add all items in collection to it.
 ### Other methods
-There are other methods like getters and setters of (direct/batch) consumer size, setting batch size, adding dynamic nature. Dynamic nature method returns object of dynamic nature which can be processed further.
+There are other methods like getters and setters of (direct/batch) consumer size, setting batch size, adding dynamic nature. Dynamic nature method returns object of dynamic nature which can be processed further.<br>
 ## [InMemoryQueueTuner](https://github.com/amitkhosla/trafficController/blob/master/in-memory-queue/src/main/java/org/ak/trafficController/messaging/mem/InMemoryQueueTuner.java)
 This class is responsible to perform the magic of adding dynamicity
