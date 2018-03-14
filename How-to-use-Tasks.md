@@ -78,3 +78,6 @@ TaskExecutor
    //On running, a list of data is ready to be consumed.
    .start();
 </b></pre>
+
+# Using tasks as annotations
+To use tasks as annotations, please visit [here](https://github.com/amitkhosla/trafficController/wiki/Using-Tasks-as-annotations)
