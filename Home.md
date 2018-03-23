@@ -11,7 +11,7 @@ This is java project build using gradle. So, to build it, one needs gradle insta
 This project can be divided in following subprojects
 ## a. Tasks
 
-If we see different eco systems for example any java script application or Node JS server or few distributed cache stores/ data stores like Redis, we can see, they work on single threaded model. Benefit of single threaded model is that we do not need to worry about context switching.
+If we see different eco systems for example any java script application or Node JS server or few distributed cache stores/ data stores like Redis, we can see, they work on single threaded model. Benefit of single threaded model is that we do not need to worry about context switching. There are other benefits as well but for this project, we are limiting to context switching. <br>
 <br>If we think about anything we do as a task, any flow can be broken in series of very small tasks. Consider a system where we want our system to be highly effective in terms of average response time, these kind of infra helps to proceed further. Having many threads working together can make system response slowly. Some tasks might be actually waiting because of some I/O calls etc. which is not allowing us to have full utilization of the CPU.
 Thus, if we have many small tasks and any I/O kind of tasks are considered slow and all computational tasks considered as normal tasks can help us build an eco system where we can utilize our CPU cycles. Where computational tasks getting more space, slow tasks are running in parallel to return output or submit some data to remote system.
 <br>This project will definitely help for such tasks. But for doing so, we need to be think more in terms of functional programming.
