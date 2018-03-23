@@ -16,7 +16,7 @@ If we see different eco systems for example any java script application or Node 
 If we think about anything we do as a task, any flow can be broken in series of very small tasks. Consider a system where we want our system to be highly effective in terms of average response time, these kind of infra helps to proceed further. Having many threads working together can make system response slowly. Some tasks might be actually waiting because of some I/O calls etc. which is not allowing us to have full utilization of the CPU.<br>
 Thus, if we have many small tasks and any I/O kind of tasks are considered slow and all computational tasks considered as normal tasks can help us build an eco system where we can utilize our CPU cycles. Where computational tasks getting more space, slow tasks are running in parallel to return output or submit some data to remote system.
 <br>This project will definitely help for such tasks. But for doing so, we need to be think more in terms of functional programming.<br>
-This part is the most important use case to actually start this project. The others can help in many cases but this can help in a lot many cases.
+<br>
 To use this, one can just add an Annotation on their current methods and we can switch to this. Though we can think of further improvement in case we directly call the framework. <br>
 For more details please visit [here](https://github.com/amitkhosla/trafficController/wiki/Tasks-In-Details)
 
