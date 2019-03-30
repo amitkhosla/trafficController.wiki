@@ -26,8 +26,12 @@ There are many reasons where one components need to communicate to other compone
 <br>Another example can be logging of messages. The messages logging can be added to queue whose consumer can write it on file as per the configured settings.
 Using in memory queues can be very useful to implement parallel processing. Many systems now a days work on parallel on event based model. Consider a system where a request lands which is queued in a queue and these request process certain types of processing say we have some component working on database and there is another component which is post performing operation on database sends it to some nosql database. Thus, we can have three queues where one's consumer is processing and sending result to next queue. (Obviously we are talking about async operations here and not sync operation.
 <br> For more details please visit [here](https://github.com/amitkhosla/trafficController/wiki/In-memory-queues)
+
+## c. Multiple requests handling
+At times, we see we have a request misfired from some UI. Server has to process that request twice if browser sent the request twice due to multiple clicks. Other than this, there are different scenarios where we do not really want our process run multiple times. This sub-component is for handling such scenarios. This also provides small caching to the results.
+<br> For more details please visit [here](https://github.com/amitkhosla/trafficController/wiki/Multiple-Requests-Handling)
  
-## c. Object pool
+## d. Object pool
 
 There are many reasons one can think of creating a pool. Creation of an object can be very expensive. Creation of simple objects is also considerd as expensive operation. Thus having a pool is highly advisable.
 There are many areas in our applications which are being created for short time and then we need to create new. So, to take benefit of not needed to create so many objects and ask GC to clean, we can have small pool having these objects reset to just like what we expect from new.
