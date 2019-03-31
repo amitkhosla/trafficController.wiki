@@ -16,10 +16,11 @@ There are two ways to use this functionality.
 Annotate your method with [ControlMultiRequest](https://github.com/amitkhosla/trafficController/blob/master/multi-requests-handler/src/main/java/org/ak/trafficController/multiRequests/ControlMultiRequest.java)
 Also make sure you add option to let the annotation get loaded. One way to do so can be seen [here](https://github.com/amitkhosla/trafficController/blob/master/multi-requests-handler/src/test/java/org/ak/trafficController/multiRequests/test/Caller.java#L31).
 
+<pre>
 `@ControlMultiRequest
 public int process(int input) {
     SomeDTO dto = service.transform(input);
     ResultFromDB rdb = repository.find(input);
     return someMergeOperation(dto, rdb);
 }`
-
+</pre>
