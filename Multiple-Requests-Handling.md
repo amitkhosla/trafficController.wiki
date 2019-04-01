@@ -42,4 +42,13 @@ This is the expiration time in seconds till when we can reuse the earlier ran re
 This is if you want to retry the process in case of failure. The given number of retries are tried post running in case of exception. Default value is 0 which suggest we are not looking to retry.
 ### retryInterval
 In case of exception should we wait for some time. This is milliseconds time to wait for next retry.
-
+<br><br>
+An example of using annotation for lists
+<pre>
+@ControlMultiRequest(shouldConsiderPartial=true)
+public Map<Integer, MyDTO> process(List<Integer> input) {
+    List<SomeDTO> dto = service.transform(input);
+    ResultFromDB rdb = repository.find(input);
+    return someMergeOperation(dto, rdb);
+}
+</pre>
